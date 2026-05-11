@@ -1,0 +1,894 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0F172A !important; /* Deep Navy/Dark background from screenshot */
+  color: #FFFFFF;
+  margin: 0;
+  padding: 0;
+  /* Change overflow from 'hidden' to 'auto' */
+  overflow-y: auto; 
+  min-height: 100vh;}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: auto;
+}
+
+.fixed-height-layout {
+  height: calc(100vh - 70px); /* Subtracts header height */
+  overflow: hidden;           /* Keeps classroom from scrolling */
+}
+
+/* --- Main Layout Section --- */
+.main-layout {
+  display: flex;
+  flex: 1;
+  padding: 20px 40px;
+  gap: 30px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* --- Center Tablet Screen --- */
+.center-screen-container {
+  flex: 1;
+  height: 85%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen-frame {
+width: 100%;
+  height: 100%;
+  background: #e0e2e7; /* Match your body background color here */
+  border: 14px solid #1E293B; 
+  border-radius: 30px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  position: relative;
+}
+
+.screen-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #1a1a1c;
+}
+
+/* --- Sidebar Buttons --- */
+.side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.action-btn {
+  width: 110px;
+  height: 85px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.action-btn:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.1);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.action-btn .icon {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.action-btn .label {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* --- Figma Gradients --- */
+.btn-cyan { background: linear-gradient(135deg, #06B6D4, #0EA5E9); }
+.btn-green { background: linear-gradient(135deg, #10B981, #059669); }
+.btn-magenta { background: linear-gradient(135deg, #D946EF, #A21CAF); }
+.btn-orange { background: linear-gradient(135deg, #F97316, #EA580C); }
+.btn-purple { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+.btn-pink { background: linear-gradient(135deg, #F43F5E, #E11D48); }
+
+/* --- Logo Style --- */
+.logo-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #A855F7, #D946EF);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+/* --- Header Modern Styling --- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: rgba(15, 23, 42, 0.8); /* Semi-transparent navy */
+  backdrop-filter: blur(12px); /* Glassmorphism effect */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Brand/Logo Section */
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  background: linear-gradient(135deg, #A855F7, #D946EF);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-family: monospace;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #FFFFFF, #94A3B8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+/* Navigation Buttons */
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-link {
+  text-decoration: none;
+}
+
+.header-btn {
+  background: transparent;
+  border: none;
+  color: #94A3B8; /* Muted gray text */
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+/* Hover & Active States */
+.header-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #FFFFFF;
+}
+
+.header-btn.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Specific Logout Style */
+.header-btn:last-child:hover {
+  color: #FB7185; /* Soft red for logout */
+}
+
+/* --- LOGIN PAGE STYLES --- */
+.login-page-bg {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.teacher-bg { background: linear-gradient(135deg, #4F46E5, #7C3AED, #DB2777); }
+.student-bg { background: linear-gradient(135deg, #EC4899, #F43F5E, #FB923C); }
+
+.login-card {
+  background: white;
+  width: 400px;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  text-align: center;
+  position: relative;
+}
+
+.back-link {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: none;
+  border: none;
+  color: #64748B;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.login-header-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: white;
+}
+
+.blue-grad { background: linear-gradient(135deg, #0EA5E9, #2563EB); }
+.pink-grad { background: linear-gradient(135deg, #F472B6, #D946EF); }
+
+.login-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 5px; }
+.blue-text { color: #0284C7; }
+.pink-text { color: #BE185D; }
+
+.login-subtitle { color: #64748B; font-size: 0.9rem; margin-bottom: 30px; }
+
+.input-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.input-group input, .input-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #F8FAFC;
+  outline: none;
+}
+
+.login-submit {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.selection-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+
+/* --- Vertical Centering within Cards --- */
+.login-card {
+  /* ... existing padding, width, radius ... */
+  display: flex; /* Enables flex layout for centering children */
+  flex-direction: column; /* Stacks children vertically */
+  align-items: center; /* Centers children horizontally */
+  justify-content: center; /* Centers children vertically *if* there is extra space */
+}
+
+/* Specific styling for the selection page card to ensure proper spacing */
+.selection-card {
+  padding: 60px 40px; 
+  max-width: 450px;
+  /* Increased vertical padding for more prominence */
+}
+
+/* Updated logo/icon style for the selection page */
+.selection-logo-icon {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #A855F7, #D946EF); /* Purple gradient from logo icon style */
+  border-radius: 50%;
+  margin: 0 auto 30px; /* Large bottom margin keeps text below it spaced well */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: white;
+  box-shadow: 0 10px 20px rgba(168, 85, 247, 0.3); /* Subtle purple glow */
+}
+
+/* Specific styling for text within selection card */
+.selection-card h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.selection-card .login-subtitle {
+  font-size: 1.1rem;
+  color: #64748B;
+  margin-bottom: 45px;
+}
+
+/* Container for selection buttons to make them full width */
+.selection-button-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.selection-hero-icon {
+  width: 120px;  /* Increased from 90px */
+  height: 120px; /* Increased from 90px */
+  background: linear-gradient(135deg, #A855F7 0%, #D946EF 100%);
+  border-radius: 50%;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  font-size: 4rem; /* Makes the emoji much bigger */
+  color: white;
+  
+  margin-bottom: 35px;
+  
+  /* Modern styling: shadow and subtle border */
+  box-shadow: 0 15px 30px rgba(168, 85, 247, 0.4);
+  border: 4px solid rgba(255, 255, 255, 0.2);
+}
+
+.selection-title {
+  font-size: 2.2rem; /* Larger heading to match big icon */
+  font-weight: 800;
+  color: #1E293B;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.selection-button-group .login-submit {
+  padding: 16px; /* Slightly taller buttons for a premium feel */
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase; /* Optional: gives a more structured look */
+}
+/* --- Login Form Alignment Fix --- */
+
+.form-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* Forces children to take full width */
+}
+
+.input-group {
+  width: 100%;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+  padding-left: 4px; /* Slight indent to align with text */
+}
+
+/* Forces both inputs AND select boxes to be identical */
+.input-group input, 
+.input-group select {
+  width: 100% !important; /* Force full width */
+  height: 48px; /* Consistent height for all fields */
+  padding: 0 16px; /* Horizontal padding only to maintain height */
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #F8FAFC;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #1E293B;
+  outline: none;
+  box-sizing: border-box; /* VERY IMPORTANT: includes padding in the width calculation */
+  transition: border-color 0.2s ease;
+}
+
+/* Styling the dropdown specifically to match the input look */
+.login-select {
+  appearance: none; /* Removes default browser styling */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 18px;
+  cursor: pointer;
+}
+
+.input-group input:focus, 
+.input-group select:focus {
+  border-color: #3B82F6;
+  background: #FFFFFF;
+}
+
+.login-submit {
+  width: 100%;
+  height: 50px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.login-submit:active {
+  transform: scale(0.98);
+}
+
+/* --- COURSES PAGE STYLES --- */
+.courses-page-bg {
+  min-height: 100vh;
+  padding: 40px 60px;
+  color: white;
+}
+
+.courses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.courses-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.home-nav-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+}
+
+/* Grid Layout */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+/* Course Card V2 */
+.course-card-v2 {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.course-card-v2:hover {
+  transform: translateY(-10px);
+}
+
+.course-banner {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.course-icon {
+  font-size: 3.5rem;
+  color: white;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.course-card-content {
+  padding: 25px;
+  color: #1E293B;
+}
+
+.course-card-content h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.teacher-name {
+  color: #64748B;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+/* Progress Bar */
+.progress-section {
+  margin-bottom: 25px;
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: #E2E8F0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+/* Start Button */
+.start-course-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.courses-page-bg {
+  min-height: 100vh; /* Minimum height is the screen */
+  height: auto;      /* Allows it to grow with content */
+  padding: 40px 60px;
+  color: white;
+  display: block;    /* Ensures it behaves as a normal block for scrolling */
+  overflow-y: visible; 
+}
+/* Ensure the classroom layout doesn't overflow when not intended */
+.classroom-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Ensure login pages take up the full view with no bleed-through */
+.login-page-bg {
+  position: fixed; /* Or absolute */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10; /* Ensures it sits on top of any global background */
+} 
+
+
+
+
+
+
+/*calender page*/
+
+/* Background */
+.calendar-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #ff4ecd) !important;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+.calendar-main-wrapper {
+  flex: 1; /* Takes up all space under the header */
+  display: flex;
+  align-items: center;    /* Vertical center */
+  justify-content: center;   /* Horizontal center */
+  background: linear-gradient(135deg, #6a11cb, #ff4ecd) !important;
+  width: 100%;
+  padding: 40px 0;
+  overflow-y: auto; /* Allows scrolling if the card is taller than the screen */
+}
+
+/* Card */
+.calendar-card {
+  width: 100%;
+  max-width: 950px;
+  border-radius: 24px;
+  background: #f8fafc;
+  color: #1e293b;
+  border: none;
+}
+
+/* Title */
+.calendar-title {
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* Calendar override */
+.rbc-calendar {
+  background: transparent;
+}
+
+.rbc-month-view {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.rbc-header {
+  background: #e9e9f0;
+  padding: 8px;
+  font-size: 14px;
+}
+
+/* Events */
+.rbc-event {
+  border-radius: 10px !important;
+  padding: 3px !important;
+}
+
+/* Upcoming Events */
+.upcoming-section {
+  margin-top: 20px;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.event-badge {
+  padding: 8px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+}
+
+/* Colors */
+.blue {
+  background: #3b82f6;
+}
+
+.purple {
+  background: #9333ea;
+}
+
+.orange {
+  background: #f97316;
+}
+
+.green {
+  background: #22c55e;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+
+
+/*Profile . js */
+
+
+/* Profile Page Centering Wrapper */
+.profile-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0f172a; /* Dark theme background */
+  padding: 50px 0;
+}
+
+/* Main Card */
+.profile-card {
+  width: 450px;
+  border-radius: 40px !important;
+  background: white !important;
+  border: none !important;
+  padding: 30px;
+}
+
+.profile-title {
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 25px;
+}
+
+/* Avatar Styling */
+.profile-avatar-section {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #6366f1;
+}
+
+.avatar-edit-icon {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #6366f1;
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Form Styles */
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-left: 10px;
+}
+
+.profile-input {
+  border-radius: 15px !important;
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 12px !important;
+}
+
+/* Location Design */
+.location-box {
+  background: #f1f5f9;
+  border-radius: 20px;
+  padding: 15px;
+  text-align: left;
+}
+
+.location-header {
+  color: #6366f1;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.location-dot {
+  width: 8px;
+  height: 8px;
+  background: #6366f1;
+  border-radius: 50%;
+}
+
+.location-content p {
+  margin-bottom: 2px;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+/* Button */
+.btn-save-profile {
+  background: #6366f1 !important;
+  border: none !important;
+  border-radius: 15px !important;
+  width: 100%;
+  padding: 12px !important;
+  font-weight: 700 !important;
+}
+
+
+/* Hand Raise */
+.lecture-screen {
+  position: relative;
+}
+
+.raised-hand-indicator {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 40px;
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* Question Indicator */
+.question-indicator {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  
+  background: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+
+  animation: slideDown 0.4s ease;
+  z-index: 1000;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
