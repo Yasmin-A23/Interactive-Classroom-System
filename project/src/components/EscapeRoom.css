@@ -1,0 +1,976 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap');
+
+.escape-page {
+  --er-navy: #080d1c;
+  --er-panel: rgba(17, 27, 50, .78);
+  --er-border: rgba(148, 163, 184, .15);
+  --er-text: #e7edff;
+  --er-muted: #91a0bd;
+  --er-cyan: #67e8f9;
+  --er-purple: #a78bfa;
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--er-text);
+  background: radial-gradient(circle at 12% 15%, rgba(124,58,237,.18), transparent 30%),
+              radial-gradient(circle at 88% 42%, rgba(6,182,212,.12), transparent 32%),
+              linear-gradient(135deg,#080d1c 0%,#0d1529 50%,#0a1020 100%);
+  font-family: "Inter", sans-serif;
+}
+.escape-bg-grid { position:absolute; inset:0; pointer-events:none; opacity:.35; background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(to bottom,black,transparent 95%); }
+.escape-glow { position:absolute; width:360px; height:360px; border-radius:50%; filter:blur(110px); pointer-events:none; }
+.escape-glow-a { top:100px; left:-220px; background:rgba(139,92,246,.16); }
+.escape-glow-b { top:520px; right:-230px; background:rgba(34,211,238,.12); }
+.escape-navbar { position:relative; z-index:2; height:76px; padding:0 6vw; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.07); background:rgba(7,12,28,.62); backdrop-filter:blur(18px); }
+.escape-brand { display:flex; align-items:center; gap:11px; border:0; background:none; color:white; text-align:left; }
+.escape-brand-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; color:var(--er-cyan); font-weight:900; background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(34,211,238,.12)); border:1px solid rgba(103,232,249,.25); }
+.escape-brand strong,.escape-brand small { display:block; }
+.escape-brand strong { font:800 13px "Montserrat",sans-serif; letter-spacing:1px; }
+.escape-brand small { margin-top:4px; color:#74839f; font-size:7px; letter-spacing:2px; }
+.escape-nav-actions { display:flex; align-items:center; gap:22px; }
+.escape-nav-button,.escape-text-button { color:#9aa9c6; border:0; background:transparent; font-size:11px; font-weight:700; cursor:pointer; }
+.escape-nav-button:hover,.escape-text-button:hover { color:var(--er-cyan); }
+.escape-status,.escape-live-badge { display:flex; align-items:center; gap:7px; color:#7c8da9; font-size:8px; font-weight:800; letter-spacing:1.4px; }
+.escape-status i,.escape-live-badge i { width:6px; height:6px; border-radius:50%; background:#34d399; box-shadow:0 0 10px #34d399; }
+.escape-main { position:relative; z-index:1; width:min(1180px,90%); margin:0 auto; padding:42px 0 80px; }
+.escape-hero { display:flex; align-items:center; justify-content:space-between; margin-bottom:30px; }
+.escape-eyebrow,.escape-kicker { color:var(--er-cyan); font-size:8px; font-weight:800; letter-spacing:2px; }
+.escape-hero h1 { margin:10px 0 8px; color:white; font:900 clamp(30px,4vw,46px)/1.08 "Montserrat",sans-serif; letter-spacing:-1.8px; }
+.escape-hero h1 span,.escape-complete h2 span { background:linear-gradient(100deg,#67e8f9,#a78bfa); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.escape-hero p { margin:0; color:#8d9bb5; font-size:12px; }
+.escape-hero-symbol { display:grid; place-items:center; width:82px; height:82px; border-radius:25px; color:var(--er-cyan); font-size:42px; background:linear-gradient(145deg,rgba(34,211,238,.12),rgba(139,92,246,.15)); border:1px solid rgba(103,232,249,.18); box-shadow:0 0 45px rgba(34,211,238,.07); }
+.escape-tabs { display:flex; align-items:center; gap:8px; margin-bottom:20px; padding:6px; width:max-content; max-width:100%; border:1px solid var(--er-border); border-radius:13px; background:rgba(255,255,255,.025); }
+.escape-tabs button { padding:10px 15px; border:0; border-radius:9px; color:#8d9bb5; background:transparent; font-size:10px; font-weight:800; cursor:pointer; }
+.escape-tabs button.active { color:#071322; background:linear-gradient(100deg,var(--er-cyan),#a78bfa); box-shadow:0 5px 18px rgba(103,232,249,.12); }
+.escape-tabs span { padding:0 10px; color:#667692; font-size:8px; }
+.escape-panel { border:1px solid var(--er-border); border-radius:19px; background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); backdrop-filter:blur(18px); box-shadow:0 18px 48px rgba(0,0,0,.18); }
+.escape-builder-layout { display:grid; grid-template-columns:minmax(0,1fr) 275px; gap:18px; align-items:start; }
+.escape-builder-panel { padding:23px; }
+.escape-panel-heading,.escape-level-editor-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:22px; }
+.escape-panel-heading h2,.escape-level-editor-heading h3 { margin:6px 0 0; color:white; font:800 20px "Montserrat",sans-serif; }
+.escape-heading-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; color:var(--er-cyan); background:rgba(103,232,249,.09); border:1px solid rgba(103,232,249,.15); font-size:20px; }
+.escape-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.escape-field { display:flex; flex-direction:column; gap:7px; min-width:0; color:#aab7cf; font-size:9px; font-weight:700; }
+.escape-field-wide { grid-column:1/-1; }
+.escape-field input,.escape-field textarea,.escape-field select,.escape-options-grid input,.escape-answer-input { width:100%; border:1px solid rgba(148,163,184,.18); border-radius:10px; padding:11px 12px; color:#e8efff; background:rgba(5,12,27,.62); outline:none; font:500 10px "Inter",sans-serif; transition:border .2s,box-shadow .2s; }
+.escape-field textarea { resize:vertical; min-height:54px; }
+.escape-field input:focus,.escape-field textarea:focus,.escape-field select:focus,.escape-options-grid input:focus,.escape-answer-input:focus { border-color:rgba(103,232,249,.65); box-shadow:0 0 0 3px rgba(103,232,249,.08); }
+.escape-field select option { background:#111b32; }
+.escape-level-editor-heading { margin:30px 0 14px; padding-top:22px; border-top:1px solid rgba(255,255,255,.07); }
+.escape-level-editor-heading h3 { font-size:16px; }
+.escape-outline-button { padding:9px 12px; color:var(--er-cyan); border:1px solid rgba(103,232,249,.28); border-radius:9px; background:rgba(103,232,249,.06); font-size:9px; font-weight:800; cursor:pointer; }
+.escape-outline-button:disabled { opacity:.35; cursor:not-allowed; }
+.escape-editor-list { display:flex; flex-direction:column; gap:12px; }
+.escape-editor-card { padding:15px; border:1px solid rgba(148,163,184,.13); border-radius:14px; background:rgba(6,13,29,.42); }
+.escape-editor-top { display:flex; align-items:center; gap:11px; margin-bottom:14px; }
+.escape-level-number { display:grid; place-items:center; width:32px; height:32px; border-radius:10px; color:var(--er-cyan); background:rgba(103,232,249,.09); font-size:10px; font-weight:900; }
+.escape-editor-top strong,.escape-editor-top small { display:block; }
+.escape-editor-top strong { color:#edf3ff; font-size:11px; }
+.escape-editor-top small { margin-top:3px; color:#6f809e; font-size:7px; letter-spacing:1px; }
+.escape-remove { margin-left:auto; width:27px; height:27px; border:1px solid rgba(251,113,133,.2); border-radius:8px; color:#fb7185; background:rgba(251,113,133,.07); font-size:18px; cursor:pointer; }
+.escape-options-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.escape-builder-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
+.escape-primary-button,.escape-secondary-button { display:inline-flex; align-items:center; justify-content:center; gap:13px; padding:12px 17px; border:0; border-radius:10px; font-size:10px; font-weight:900; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+.escape-primary-button { color:#071322; background:linear-gradient(100deg,#67e8f9,#a78bfa); box-shadow:0 8px 24px rgba(103,232,249,.12); }
+.escape-primary-button:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(103,232,249,.2); }
+.escape-primary-button:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+.escape-secondary-button { color:#c8d4ec; border:1px solid rgba(148,163,184,.2); background:rgba(255,255,255,.045); }
+.escape-secondary-button:hover { border-color:rgba(103,232,249,.45); }
+.escape-secondary-button.full { width:100%; }
+.escape-inline-success,.escape-inline-error { margin:12px 0 0; font-size:10px; }
+.escape-inline-success { color:#6ee7b7; }.escape-inline-error { color:#fda4af; }
+.escape-side-panel { display:flex; flex-direction:column; gap:13px; }
+.escape-summary-card,.escape-tip-card { padding:20px; }
+.escape-summary-card h3 { margin:12px 0 8px; color:white; font:800 16px "Montserrat",sans-serif; }
+.escape-summary-card>p,.escape-tip-card p { color:#8b9ab5; font-size:10px; line-height:1.7; }
+.escape-summary-stat { display:flex; justify-content:space-between; gap:10px; padding:12px 0 0; margin-top:10px; border-top:1px solid rgba(255,255,255,.07); color:#8493ae; font-size:9px; }
+.escape-summary-stat strong { color:#dce8ff; text-align:right; }
+.escape-tip-card { display:flex; gap:12px; border:1px solid rgba(167,139,250,.17); border-radius:16px; background:rgba(139,92,246,.07); }
+.escape-tip-card>span { color:var(--er-purple); font-size:22px; }.escape-tip-card strong { color:#dcd5ff; font-size:10px; }.escape-tip-card p { margin:6px 0 0; }
+.escape-game-layout { display:grid; grid-template-columns:minmax(0,1fr) 245px; gap:18px; align-items:start; }
+.escape-game-main { min-height:550px; padding:25px; }
+.escape-game-heading { display:flex; justify-content:space-between; gap:15px; }
+.escape-game-heading h2 { margin:7px 0; color:white; font:800 20px "Montserrat",sans-serif; }
+.escape-game-heading p { max-width:580px; margin:0; color:#8b9ab5; font-size:10px; line-height:1.6; }
+.escape-live-badge { height:max-content; padding:8px 10px; border:1px solid rgba(52,211,153,.2); border-radius:20px; color:#6ee7b7; background:rgba(52,211,153,.06); }
+.escape-progress-row { display:flex; justify-content:space-between; margin:28px 0 9px; color:#8292ae; font-size:8px; font-weight:800; letter-spacing:1px; }
+.escape-progress-row strong { color:#b8c6e0; }
+.escape-progress-track { width:100%; height:7px; overflow:hidden; border-radius:20px; background:rgba(148,163,184,.12); }
+.escape-progress-track>div { height:100%; border-radius:20px; background:linear-gradient(90deg,#22d3ee,#8b5cf6); box-shadow:0 0 14px rgba(103,232,249,.3); transition:width .45s ease; }
+.escape-level-map { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:25px 0; }
+.escape-map-level { display:flex; flex-direction:column; align-items:center; gap:8px; padding:13px 5px; border:1px solid rgba(148,163,184,.17); border-radius:13px; color:#8ea0bf; background:rgba(255,255,255,.025); cursor:pointer; }
+.escape-map-level>span { display:grid; place-items:center; width:30px; height:30px; border-radius:10px; color:#a5b4fc; background:rgba(139,92,246,.13); font-size:10px; font-weight:900; }
+.escape-map-level small { font-size:7px; font-weight:900; letter-spacing:1px; }
+.escape-map-level.current { border-color:rgba(103,232,249,.65); background:rgba(34,211,238,.07); box-shadow:0 0 22px rgba(34,211,238,.07); }
+.escape-map-level.current>span { color:#071322; background:var(--er-cyan); }
+.escape-map-level.done { border-color:rgba(52,211,153,.28); color:#6ee7b7; }.escape-map-level.done>span { color:#06291f; background:#6ee7b7; }
+.escape-map-level.locked { opacity:.45; cursor:not-allowed; }
+.escape-question-card { padding:23px; border:1px solid rgba(167,139,250,.2); border-radius:17px; background:linear-gradient(145deg,rgba(139,92,246,.09),rgba(34,211,238,.035)); }
+.escape-question-top { display:flex; justify-content:space-between; gap:10px; color:var(--er-cyan); font-size:7px; font-weight:900; letter-spacing:1.3px; }
+.escape-question-top span:last-child { color:#9c8bdb; }
+.escape-question-card h3 { margin:20px 0; color:#f2f5ff; font:700 17px/1.5 "Montserrat",sans-serif; }
+.escape-answer-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.escape-answer-option { display:flex; align-items:center; gap:10px; min-height:48px; padding:12px; border:1px solid rgba(148,163,184,.17); border-radius:10px; color:#b8c6df; background:rgba(4,12,28,.48); font-size:10px; cursor:pointer; }
+.escape-answer-option.selected { border-color:rgba(103,232,249,.6); color:white; background:rgba(34,211,238,.08); }
+.escape-answer-option input { accent-color:#67e8f9; }
+.escape-true-false { grid-template-columns:repeat(2,1fr); }
+.escape-answer-input { min-height:47px; }
+.escape-question-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; }
+.escape-hint-button { padding:10px 0; border:0; color:#c4b5fd; background:transparent; font-size:9px; font-weight:800; cursor:pointer; }
+.escape-hint-box,.escape-feedback { margin-top:14px; padding:12px; border-radius:10px; font-size:10px; line-height:1.5; }
+.escape-hint-box { color:#ddd6fe; border:1px solid rgba(167,139,250,.2); background:rgba(139,92,246,.09); }
+.escape-feedback.good { color:#6ee7b7; background:rgba(52,211,153,.08); }.escape-feedback.bad { color:#fda4af; background:rgba(251,113,133,.08); }
+.escape-game-sidebar { display:flex; flex-direction:column; gap:12px; }
+.escape-timer-card,.escape-progress-card,.escape-hints-card { padding:19px; }
+.escape-timer-card>strong { display:block; margin:12px 0 5px; color:white; font:900 34px "Montserrat",sans-serif; letter-spacing:2px; }.escape-timer-card>strong.urgent { color:#fb7185; }
+.escape-timer-card p,.escape-progress-card p,.escape-hints-card p { margin:5px 0 0; color:#7f90ad; font-size:9px; line-height:1.6; }
+.escape-progress-card>strong,.escape-hints-card>strong { display:block; margin:10px 0; color:white; font:800 27px "Montserrat",sans-serif; }
+.escape-progress-card .escape-progress-track { margin-top:12px; }
+.escape-complete { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:500px; text-align:center; }
+.escape-success-orbit { display:grid; place-items:center; width:92px; height:92px; margin-bottom:24px; border:1px solid rgba(52,211,153,.5); border-radius:50%; color:#05291e; background:radial-gradient(circle,#6ee7b7,#34d399); box-shadow:0 0 45px rgba(52,211,153,.22); animation:escape-pop .65s ease both; }
+.escape-success-orbit span { font-size:40px; font-weight:900; }
+.escape-complete h2 { margin:12px 0 8px; color:white; font:900 32px "Montserrat",sans-serif; }.escape-complete p { color:#94a3b8; font-size:11px; }
+.escape-completion-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; width:min(480px,100%); margin:24px 0; }
+.escape-completion-stats div { padding:16px 10px; border:1px solid rgba(148,163,184,.16); border-radius:12px; background:rgba(255,255,255,.035); }
+.escape-completion-stats strong,.escape-completion-stats span { display:block; }.escape-completion-stats strong { color:var(--er-cyan); font:800 22px "Montserrat",sans-serif; }.escape-completion-stats span { margin-top:6px; color:#7f90ad; font-size:7px; font-weight:900; letter-spacing:1px; }
+.escape-complete .escape-text-button { margin-top:14px; }
+@keyframes escape-pop { 0% { transform:scale(.5); opacity:0; } 75% { transform:scale(1.08); } 100% { transform:scale(1); opacity:1; } }
+@media (max-width:900px) { .escape-builder-layout,.escape-game-layout { grid-template-columns:1fr; }.escape-side-panel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }.escape-game-sidebar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }.escape-game-sidebar .full,.escape-game-sidebar .escape-text-button { grid-column:1/-1; } }
+@media (max-width:600px) { .escape-navbar { padding:0 5%; }.escape-nav-actions { gap:8px; }.escape-status { display:none; }.escape-main { width:92%; padding-top:28px; }.escape-hero-symbol { width:58px; height:58px; font-size:30px; }.escape-tabs { width:100%; flex-wrap:wrap; }.escape-tabs span { width:100%; padding:4px 10px; }.escape-builder-panel,.escape-game-main { padding:16px; }.escape-form-grid { grid-template-columns:1fr; }.escape-field-wide { grid-column:auto; }.escape-options-grid,.escape-answer-options { grid-template-columns:1fr; }.escape-level-map { gap:5px; }.escape-map-level { padding:10px 2px; }.escape-map-level small { font-size:6px; }.escape-side-panel,.escape-game-sidebar { grid-template-columns:1fr; }.escape-completion-stats { gap:5px; }.escape-completion-stats strong { font-size:17px; } }
+
+
+/* Escape Room visual upgrade */
+.escape-page { isolation:isolate; }
+.escape-page:before { content:""; position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.23; background:radial-gradient(circle at 18% 34%,#7c3aed 0 1px,transparent 2px),radial-gradient(circle at 78% 19%,#67e8f9 0 1px,transparent 2px),radial-gradient(circle at 61% 72%,#c4b5fd 0 1px,transparent 2px); background-size:95px 95px,130px 130px,170px 170px; animation:escape-stars 22s linear infinite; }
+.escape-hero h1 span { text-shadow:0 0 34px rgba(103,232,249,.18); }
+.escape-home { position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:20px; padding:34px; overflow:hidden; border:1px solid rgba(148,163,184,.16); border-radius:24px; background:linear-gradient(135deg,rgba(17,27,50,.9),rgba(15,20,43,.72)); box-shadow:0 24px 70px rgba(0,0,0,.25); }
+.escape-home:after { content:""; position:absolute; width:460px; height:460px; right:10%; top:-300px; border-radius:50%; background:rgba(34,211,238,.1); filter:blur(70px); pointer-events:none; }
+.escape-home-copy { position:relative; z-index:1; align-self:center; padding:16px 0; }
+.escape-home-copy h2 { margin:15px 0 13px; color:#f7f8ff; font:900 clamp(30px,4.3vw,48px)/1.12 "Montserrat",sans-serif; letter-spacing:-1.8px; }
+.escape-home-copy h2 em { color:transparent; font-style:normal; background:linear-gradient(90deg,#67e8f9,#a78bfa 75%); -webkit-background-clip:text; background-clip:text; }
+.escape-home-copy>p { max-width:470px; color:#9aa9c4; font-size:12px; line-height:1.9; }
+.escape-home-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.escape-home-facts { display:flex; flex-wrap:wrap; gap:18px; margin-top:28px; color:#8294b5; font-size:8px; font-weight:900; letter-spacing:1.1px; }
+.escape-adventure-art { position:relative; min-height:330px; display:grid; place-items:center; overflow:hidden; border-radius:20px; background:radial-gradient(ellipse at 50% 60%,rgba(34,211,238,.15),transparent 48%),linear-gradient(145deg,rgba(139,92,246,.09),rgba(7,14,31,.35)); }
+.escape-door { position:relative; z-index:2; width:178px; height:250px; padding:10px; border:2px solid rgba(103,232,249,.72); border-bottom:0; border-radius:95px 95px 5px 5px; background:linear-gradient(145deg,rgba(103,232,249,.14),rgba(139,92,246,.15)); box-shadow:0 0 25px rgba(103,232,249,.28),inset 0 0 35px rgba(167,139,250,.15); animation:door-glow 3s ease-in-out infinite alternate; }
+.escape-door-inner { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; border:1px solid rgba(196,181,253,.45); border-bottom:0; border-radius:85px 85px 0 0; background:linear-gradient(180deg,rgba(9,18,39,.82),rgba(35,25,73,.75)); }
+.escape-door-inner span { color:#67e8f9; font-size:25px; animation:twinkle 2s ease-in-out infinite; }
+.escape-door-inner b { color:#f5f3ff; font:900 66px "Montserrat",sans-serif; text-shadow:0 0 25px #8b5cf6; }
+.escape-door-inner small { color:#9ca9c4; font-size:7px; letter-spacing:3px; }
+.escape-orbit { position:absolute; width:275px; height:275px; border:1px dashed rgba(103,232,249,.25); border-radius:50%; }
+.orbit-one { animation:orbit-spin 28s linear infinite; }.orbit-two { width:330px;height:330px;border-color:rgba(167,139,250,.2);animation:orbit-spin 38s linear infinite reverse; }
+.escape-floating { position:absolute; z-index:3; display:grid; place-items:center; width:48px;height:48px;border:1px solid rgba(255,255,255,.17);border-radius:15px;background:rgba(16,27,52,.8);box-shadow:0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(12px);font-size:22px; }
+.escape-float-key { top:20%;left:14%; transform:rotate(-12deg); animation:float-y 4s ease-in-out infinite; }.escape-float-star { top:16%;right:16%;color:#c4b5fd;font-size:32px;animation:twinkle 2.4s ease-in-out infinite; }.escape-float-lock { bottom:18%;right:13%;transform:rotate(10deg);animation:float-y 4.5s ease-in-out infinite reverse; }
+.escape-art-caption { position:absolute;bottom:15px;left:20px;display:flex;flex-direction:column;gap:5px;color:#7587a6;font-size:7px;letter-spacing:2px; }.escape-art-caption strong {color:#d9e5ff;font-size:9px;}
+.escape-home-bottom { grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px; }
+.escape-home-bottom article { padding:17px;border:1px solid rgba(148,163,184,.13);border-radius:14px;background:rgba(5,12,27,.42);transition:transform .25s,border-color .25s,background .25s; }
+.escape-home-bottom article:hover { transform:translateY(-5px);border-color:rgba(103,232,249,.35);background:rgba(34,211,238,.045); }
+.escape-home-bottom article span {display:block;margin-bottom:12px;color:#67e8f9;font:900 11px "Montserrat",sans-serif;}
+.escape-home-bottom article b {color:#e8edff;font-size:11px;}.escape-home-bottom article p {margin:7px 0 0;color:#8797b4;font-size:9px;line-height:1.7;}
+.escape-editor-card,.escape-question-card,.escape-summary-card,.escape-timer-card,.escape-progress-card,.escape-hints-card { transition:border-color .25s,transform .25s,box-shadow .25s; }
+.escape-editor-card:hover {border-color:rgba(103,232,249,.3);box-shadow:0 12px 30px rgba(0,0,0,.13);}
+.escape-map-level:not(:disabled):hover {transform:translateY(-3px);}
+.escape-primary-button:focus-visible,.escape-secondary-button:focus-visible,.escape-outline-button:focus-visible {outline:2px solid #67e8f9;outline-offset:3px;}
+@keyframes escape-stars { from{background-position:0 0,0 0,0 0;} to{background-position:95px 190px,-130px 260px,170px -170px;} }
+@keyframes orbit-spin {to{transform:rotate(360deg);}}
+@keyframes float-y {0%,100%{translate:0 0;}50%{translate:0 -13px;}}
+@keyframes twinkle {0%,100%{opacity:.65;scale:.94;}50%{opacity:1;scale:1.12;}}
+@keyframes door-glow {from{box-shadow:0 0 18px rgba(103,232,249,.2),inset 0 0 25px rgba(167,139,250,.1);}to{box-shadow:0 0 42px rgba(103,232,249,.4),inset 0 0 45px rgba(167,139,250,.22);}}
+@media(max-width:760px){.escape-home{grid-template-columns:1fr;padding:22px;}.escape-adventure-art{min-height:290px;}.escape-home-bottom{grid-template-columns:1fr;}.escape-home-facts{gap:10px;}}
+@media(prefers-reduced-motion:reduce){.escape-page:before,.escape-door,.escape-orbit,.escape-floating,.escape-door-inner span{animation:none!important;}.escape-home-bottom article,.escape-editor-card,.escape-map-level{transition:none!important;}}
+
+
+/* AI Question Generator */
+.escape-ai-generator { margin: 0 0 30px; padding: 22px; border: 1px solid rgba(103,232,249,.25); border-radius: 18px; background: linear-gradient(135deg,rgba(34,211,238,.075),rgba(139,92,246,.09)); box-shadow: 0 14px 38px rgba(0,0,0,.16); }
+.escape-ai-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:18px; }
+.escape-ai-heading h2 { margin:5px 0 7px; color:#f0f6ff; font-size:22px; font-weight:800; }
+.escape-ai-heading p { margin:0; color:#9aabc7; font-size:12px; }
+.escape-ai-icon { flex-shrink:0; padding:10px 13px; border:1px solid rgba(103,232,249,.3); border-radius:12px; color:#a5f3fc; background:rgba(34,211,238,.1); font-weight:900; }
+.escape-ai-source-grid,.escape-ai-settings { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.escape-ai-settings { margin-top:12px; }
+.escape-ai-file { grid-column:1/-1; color:#a5f3fc; font-size:11px; }
+.escape-ai-choice-group { margin-top:16px; }
+.escape-ai-choice-group>strong { display:block; margin-bottom:9px; color:#dce8ff; font-size:12px; }
+.escape-ai-checks { display:flex; flex-wrap:wrap; gap:9px; }
+.escape-ai-checks label { display:flex; align-items:center; gap:6px; padding:8px 10px; border:1px solid rgba(148,163,184,.2); border-radius:9px; color:#cbd5e1; background:rgba(8,16,34,.55); font-size:11px; cursor:pointer; }
+.escape-ai-checks input { accent-color:#67e8f9; }
+.escape-ai-generate { width:100%; justify-content:center; margin-top:18px; }
+.escape-ai-error,.escape-ai-notice { margin:12px 0 0; padding:10px 12px; border-radius:9px; font-size:11px; line-height:1.6; }
+.escape-ai-error { color:#fecaca; border:1px solid rgba(248,113,113,.3); background:rgba(127,29,29,.2); }
+.escape-ai-notice { color:#a7f3d0; border:1px solid rgba(52,211,153,.25); background:rgba(6,95,70,.16); }
+.escape-ai-footnote { margin:12px 0 0; color:#8191ad; font-size:10px; line-height:1.6; }
+.escape-bloom-tag { display:inline-block; width:max-content; margin-top:4px; padding:3px 7px; border-radius:20px; color:#c4b5fd!important; background:rgba(139,92,246,.13); font-size:9px!important; }
+.escape-ai-question-note { grid-column:1/-1; margin:0; color:#9fb1cc; font-size:11px; line-height:1.6; }
+@media(max-width:650px){.escape-ai-source-grid,.escape-ai-settings{grid-template-columns:1fr}.escape-ai-heading{flex-direction:column}.escape-ai-generator{padding:16px}}
+
+.escape-back-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 10px;
+  background: rgba(167, 139, 250, 0.08);
+  color: #c4b5fd;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.escape-back-button:hover {
+  background: rgba(167, 139, 250, 0.18);
+  transform: translateX(-4px);
+}
+
+
+/* =========================================
+   CLASSIVE - Escape Room UI Redesign
+   ========================================= */
+
+/* Main background */
+
+.escape-page {
+  --er-text: #eef2ff;
+  --er-muted: #a6b3cc;
+  --er-border: rgba(148, 163, 184, 0.18);
+
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  color: var(--er-text);
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(124, 58, 237, 0.12),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 40%,
+      rgba(6, 182, 212, 0.08),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #080d1c, #10182b, #0a1020);
+}
+
+.escape-page::before {
+  opacity: 0.08;
+  animation: none;
+}
+
+.escape-main {
+  width: min(1350px, 94%);
+  margin: 0 auto;
+  padding: 30px 0 70px;
+}
+
+
+/* =========================
+   Typography and Heading
+   ========================= */
+
+.escape-hero h1,
+.escape-home-copy h2,
+.escape-panel-heading h2,
+.escape-level-editor-heading h3,
+.escape-summary-card h3,
+.escape-game-heading h2,
+.escape-complete h2 {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.escape-hero {
+  margin-bottom: 26px;
+}
+
+.escape-hero h1 {
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.escape-hero h1 span {
+  text-shadow: none;
+}
+
+.escape-hero p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #a6b3cc;
+}
+
+.escape-eyebrow,
+.escape-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.escape-hero-symbol {
+  width: 65px;
+  height: 65px;
+  border-radius: 18px;
+  font-size: 30px;
+  box-shadow: none;
+}
+
+
+/* =========================
+   Home Page
+   ========================= */
+
+.escape-home {
+  padding: 28px;
+  gap: 24px;
+  border-radius: 20px;
+  background: rgba(17, 25, 46, 0.9);
+}
+
+.escape-home-copy h2 {
+  font-size: clamp(27px, 3.5vw, 40px);
+  line-height: 1.25;
+}
+
+.escape-home-copy > p {
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+.escape-home-facts {
+  font-size: 11px;
+  font-weight: 600;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.escape-adventure-art {
+  min-height: 290px;
+}
+
+.escape-home-bottom article {
+  padding: 20px;
+  background: rgba(8, 15, 32, 0.7);
+}
+
+.escape-home-bottom article span {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.escape-home-bottom article b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.escape-home-bottom article p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* =========================
+   Buttons and Navigation
+   ========================= */
+
+.escape-primary-button,
+.escape-secondary-button,
+.escape-outline-button {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 18px;
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+.escape-primary-button {
+  color: #081323;
+  background: linear-gradient(
+    110deg, #67e8f9, #a78bfa
+  );
+}
+
+.escape-secondary-button {
+  color: #dce5fa;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--er-border);
+}
+
+.escape-tabs {
+  margin-bottom: 24px;
+}
+
+.escape-tabs button {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 18px;
+}
+
+.escape-tabs span {
+  font-size: 12px;
+  color: #a6b3cc;
+}
+
+.escape-back-button {
+  font-size: 14px;
+}
+
+.escape-text-button,
+.escape-nav-button {
+  font-size: 14px;
+}
+
+
+/* =========================
+   Builder Layout
+   ========================= */
+
+.escape-builder-layout {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+}
+
+.escape-panel {
+  background: rgba(20, 29, 50, 0.9);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.escape-builder-panel {
+  padding: 28px;
+}
+
+.escape-panel-heading h2 {
+  font-size: 25px;
+}
+
+.escape-form-grid {
+  gap: 20px;
+}
+
+.escape-field {
+  font-size: 14px;
+  font-weight: 500;
+  gap: 9px;
+  color: #c5d0e6;
+}
+
+.escape-field input,
+.escape-field textarea,
+.escape-field select,
+.escape-options-grid input,
+.escape-answer-input {
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 13px 15px;
+  min-height: 46px;
+  background: #0d1528;
+  color: #edf2ff;
+  border-radius: 10px;
+}
+
+.escape-field textarea {
+  min-height: 110px;
+  line-height: 1.7;
+}
+
+.escape-field input::placeholder,
+.escape-field textarea::placeholder {
+  color: #8190ad;
+}
+
+
+/* =========================
+   AI Question Generator
+   ========================= */
+
+.escape-ai-generator {
+  padding: 26px;
+  margin-bottom: 32px;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.045),
+    rgba(139, 92, 246, 0.07)
+  );
+
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  box-shadow: none;
+}
+
+.escape-ai-heading {
+  margin-bottom: 25px;
+}
+
+.escape-ai-heading h2 {
+  font-family: "Inter", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 9px 0;
+}
+
+.escape-ai-heading p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #a6b3cc;
+}
+
+.escape-ai-generator textarea {
+  min-height: 170px;
+}
+
+.escape-ai-source-grid,
+.escape-ai-settings {
+  gap: 18px;
+}
+
+.escape-ai-settings {
+  margin-top: 20px;
+}
+
+.escape-ai-choice-group {
+  margin-top: 24px;
+}
+
+.escape-ai-choice-group > strong {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.escape-ai-checks {
+  gap: 10px;
+}
+
+.escape-ai-checks label {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 11px 14px;
+  border-radius: 9px;
+  background: #10192d;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.escape-ai-checks label:has(input:checked) {
+  background: rgba(103, 232, 249, 0.09);
+  border-color: rgba(103, 232, 249, 0.4);
+  color: #e0f7ff;
+}
+
+.escape-ai-checks input {
+  width: 16px;
+  height: 16px;
+  accent-color: #67e8f9;
+}
+
+.escape-ai-generate {
+  min-height: 50px;
+  font-size: 15px;
+  margin-top: 26px;
+}
+
+.escape-ai-footnote {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #a6b3cc;
+  margin-top: 16px;
+}
+
+.escape-ai-error,
+.escape-ai-notice {
+  font-size: 14px;
+  padding: 14px;
+}
+
+.escape-ai-file {
+  font-size: 13px;
+}
+
+
+/* =========================
+   Question Editor
+   ========================= */
+
+.escape-editor-card {
+  padding: 22px;
+  border-radius: 14px;
+  background: rgba(8, 15, 32, 0.65);
+}
+
+.escape-editor-top strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.escape-editor-top small {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.escape-level-number {
+  width: 40px;
+  height: 40px;
+  font-size: 14px;
+}
+
+.escape-level-editor-heading h3 {
+  font-size: 22px;
+}
+
+.escape-ai-question-note {
+  font-size: 13px;
+  line-height: 1.8;
+  padding: 12px;
+  border-left: 2px solid #a78bfa;
+  background: rgba(139, 92, 246, 0.06);
+  border-radius: 5px;
+}
+
+.escape-bloom-tag {
+  font-size: 12px !important;
+  padding: 5px 10px;
+}
+
+.escape-inline-success,
+.escape-inline-error {
+  font-size: 14px;
+}
+
+
+/* =========================
+   Mission Summary
+   ========================= */
+
+.escape-summary-card,
+.escape-tip-card {
+  padding: 24px;
+}
+
+.escape-summary-card h3 {
+  font-size: 20px;
+}
+
+.escape-summary-card > p,
+.escape-tip-card p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #a6b3cc;
+}
+
+.escape-summary-stat {
+  font-size: 13px;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.escape-tip-card strong {
+  font-size: 14px;
+}
+
+
+/* =========================
+   Responsive Design
+   ========================= */
+
+@media (max-width: 1000px) {
+  .escape-builder-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .escape-main {
+    width: 94%;
+  }
+
+  .escape-home {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .escape-home-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .escape-builder-panel,
+  .escape-ai-generator {
+    padding: 18px;
+  }
+
+  .escape-ai-settings,
+  .escape-ai-source-grid,
+  .escape-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .escape-ai-heading h2 {
+    font-size: 22px;
+  }
+
+  .escape-tabs {
+    flex-wrap: wrap;
+  }
+
+  .escape-builder-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   My Escape Rooms - Saved Activities
+   ========================================= */
+
+.escape-saved-section {
+  grid-column: 1 / -1;
+  padding-top: 28px;
+  margin-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.escape-saved-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.escape-saved-heading h2 {
+  font-family: "Inter", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #eef2ff;
+  margin: 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.escape-saved-heading p {
+  font-size: 14px;
+  color: #a6b3cc;
+  margin: 0;
+}
+
+.escape-course-tag {
+  padding: 9px 15px;
+  border-radius: 8px;
+  background: rgba(103, 232, 249, 0.07);
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  color: #67e8f9;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+
+/* Saved rooms grid */
+
+.escape-saved-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.escape-saved-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    #192238,
+    #101729
+  );
+  border: 1px solid rgba(148, 163, 184, 0.17);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.escape-saved-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.escape-saved-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.escape-saved-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.1);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.escape-saved-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.escape-saved-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #91a1be;
+}
+
+.escape-saved-card h3 {
+  font-family: "Inter", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #eef2ff;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.escape-saved-description {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #a6b3cc;
+  margin: 0 0 22px;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+
+/* Activity information */
+
+.escape-saved-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.13);
+}
+
+.escape-saved-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.escape-saved-stats span {
+  font-size: 12px;
+  color: #91a1be;
+}
+
+.escape-saved-stats strong {
+  font-size: 17px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+
+/* Card actions */
+
+.escape-saved-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.escape-saved-actions .escape-primary-button {
+  flex: 1;
+  font-size: 13px;
+}
+
+.escape-delete-button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 113, 133, 0.2);
+  background: rgba(251, 113, 133, 0.07);
+  color: #fb7185;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.escape-delete-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+.escape-delete-button:hover:not(:disabled) {
+  background: rgba(251, 113, 133, 0.17);
+  border-color: #fb7185;
+}
+
+.escape-delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.escape-delete-button:focus-visible {
+  outline: 2px solid #fb7185;
+  outline-offset: 3px;
+}
+
+
+/* Empty state */
+
+.escape-empty-rooms {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px dashed rgba(167, 139, 250, 0.3);
+  border-radius: 16px;
+  background: rgba(167, 139, 250, 0.03);
+}
+
+.escape-empty-rooms > span {
+  font-size: 36px;
+  color: #a78bfa;
+}
+
+.escape-empty-rooms h3 {
+  font-size: 19px;
+  color: #eef2ff;
+  margin: 12px 0;
+}
+
+.escape-empty-rooms p {
+  font-size: 14px;
+  color: #a6b3cc;
+}
+
+
+/* Responsive cards */
+
+@media (max-width: 1100px) {
+  .escape-saved-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .escape-saved-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .escape-saved-card {
+    padding: 20px;
+  }
+
+  .escape-saved-heading h2 {
+    font-size: 23px;
+  }
+}

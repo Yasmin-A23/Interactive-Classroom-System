@@ -1,0 +1,940 @@
+/* =========================================================
+   CLASSIVE — BRAINSTORMING WORKSPACE
+   ========================================================= */
+
+.brainstorming-page {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      circle at 8% 18%,
+      rgba(104, 65, 220, 0.16),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 92% 72%,
+      rgba(34, 211, 238, 0.10),
+      transparent 30%
+    ),
+    #071120;
+
+  color: #f8fafc;
+}
+
+
+/* subtle grid behind page */
+
+.brainstorming-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(148, 163, 184, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 56px 56px;
+  mask-image:
+    linear-gradient(to bottom, black, transparent 85%);
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.brainstorm-main {
+  width: min(1450px, calc(100% - 80px));
+  margin: 0 auto;
+
+  padding: 70px 0 90px;
+
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================================================
+   PAGE HEADING
+   ========================================================= */
+
+.brainstorm-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 30px;
+
+  margin-bottom: 34px;
+}
+
+
+.brainstorm-kicker,
+.brainstorm-side-kicker {
+  display: block;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  color: #46dff2;
+
+  font-size: 0.72rem;
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+}
+
+
+.brainstorm-heading h1 {
+  margin: 9px 0 10px;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: clamp(2.6rem, 4vw, 4rem);
+  font-weight: 750;
+
+  letter-spacing: -0.055em;
+
+  color: #f8fafc;
+}
+
+
+.brainstorm-heading p {
+  margin: 0;
+
+  color: #8190a8;
+
+  font-size: 0.96rem;
+  line-height: 1.7;
+
+  max-width: 620px;
+}
+
+
+/* =========================================================
+   SAVE STATUS
+   ========================================================= */
+
+.brainstorm-save-state {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  color: #8290a7;
+
+  font-size: 0.78rem;
+}
+
+
+.brainstorm-live-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #45e4f3;
+
+  box-shadow:
+    0 0 7px rgba(69, 228, 243, 0.8),
+    0 0 18px rgba(69, 228, 243, 0.45);
+}
+
+
+.brainstorm-save-state button {
+  margin-left: 7px;
+
+  border: 1px solid rgba(69, 228, 243, 0.18);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(34, 211, 238, 0.09),
+      rgba(139, 92, 246, 0.08)
+    );
+
+  color: #dffaff;
+
+  padding: 10px 17px;
+
+  border-radius: 10px;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.brainstorm-save-state button:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(69, 228, 243, 0.45);
+
+  box-shadow:
+    0 8px 24px rgba(34, 211, 238, 0.08);
+}
+
+
+/* =========================================================
+   ALERT
+   ========================================================= */
+
+.brainstorm-alert {
+  position: fixed;
+
+  right: 28px;
+  bottom: 28px;
+
+  z-index: 800;
+
+  padding: 13px 17px;
+
+  border-radius: 11px;
+
+  background: rgba(12, 25, 45, 0.96);
+
+  border:
+    1px solid rgba(69, 228, 243, 0.18);
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.35);
+
+  color: #dffaff;
+
+  backdrop-filter: blur(15px);
+}
+
+
+.brainstorm-alert.error {
+  color: #fecdd3;
+
+  border-color:
+    rgba(244, 63, 94, 0.25);
+}
+
+
+/* =========================================================
+   MAIN WORKSPACE
+   ========================================================= */
+
+.brainstorm-shell {
+  display: grid;
+
+  grid-template-columns: 270px minmax(0, 1fr);
+
+  min-height: 720px;
+
+  overflow: hidden;
+
+  border-radius: 22px;
+
+  border:
+    1px solid rgba(116, 167, 255, 0.13);
+
+  background:
+    rgba(7, 17, 32, 0.76);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.30),
+    0 0 50px rgba(34, 211, 238, 0.025);
+
+  backdrop-filter: blur(18px);
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.brainstorm-sidebar {
+  padding: 27px 18px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(13, 27, 49, 0.93),
+      rgba(8, 19, 36, 0.96)
+    );
+
+  border-right:
+    1px solid rgba(148, 163, 184, 0.09);
+}
+
+
+.brainstorm-sidebar h2 {
+  margin: 7px 4px 24px;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 1.15rem;
+  font-weight: 700;
+
+  color: #f2f7ff;
+}
+
+
+.brainstorm-sidebar > button {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  text-align: left;
+
+  padding: 12px 11px;
+
+  margin-bottom: 5px;
+
+  border-radius: 11px;
+
+  border:
+    1px solid transparent;
+
+  background: transparent;
+
+  color: #dce7f5;
+
+  cursor: pointer;
+
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+
+
+.brainstorm-sidebar > button:hover {
+  transform: translateX(3px);
+
+  background:
+    rgba(34, 211, 238, 0.045);
+
+  border-color:
+    rgba(34, 211, 238, 0.09);
+}
+
+
+/* TOOL SYMBOL */
+
+.brainstorm-sidebar > button > span {
+  flex: 0 0 36px;
+
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(34, 211, 238, 0.09),
+      rgba(139, 92, 246, 0.08)
+    );
+
+  border:
+    1px solid rgba(69, 228, 243, 0.10);
+
+  color: #64e5f3;
+
+  font-weight: 700;
+}
+
+
+.brainstorm-sidebar b {
+  display: block;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+
+.brainstorm-sidebar small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #66758d;
+
+  font-size: 0.69rem;
+}
+
+
+.brainstorm-sidebar-divider {
+  height: 1px;
+
+  margin: 16px 6px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(148, 163, 184, 0.15),
+      transparent
+    );
+}
+
+
+/* danger tools */
+
+.brainstorm-sidebar .danger-tool > span {
+  background:
+    rgba(244, 63, 94, 0.055);
+
+  border-color:
+    rgba(244, 63, 94, 0.09);
+
+  color: #fda4af;
+}
+
+
+.brainstorm-sidebar .danger-tool:hover {
+  background:
+    rgba(244, 63, 94, 0.035);
+
+  border-color:
+    rgba(244, 63, 94, 0.08);
+}
+
+
+/* TIP */
+
+.brainstorm-tip {
+  margin: 25px 5px 0;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(34, 211, 238, 0.045),
+      rgba(139, 92, 246, 0.045)
+    );
+
+  border:
+    1px solid rgba(116, 167, 255, 0.08);
+}
+
+
+.brainstorm-tip strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 0.76rem;
+
+  color: #68e3f1;
+}
+
+
+.brainstorm-tip p {
+  margin: 6px 0 0;
+
+  color: #687890;
+
+  font-size: 0.7rem;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   BOARD WRAPPER
+   ========================================================= */
+
+.brainstorm-board-wrap {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background:
+    rgba(6, 15, 29, 0.6);
+}
+
+
+.brainstorm-board-top {
+  height: 54px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 20px;
+
+  border-bottom:
+    1px solid rgba(148, 163, 184, 0.08);
+
+  color: #687991;
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.04em;
+
+  background:
+    rgba(9, 21, 39, 0.75);
+}
+
+
+/* =========================================================
+   ACTUAL BOARD
+   ========================================================= */
+
+.brainstorm-board {
+  position: relative;
+
+  flex: 1;
+
+  min-height: 666px;
+
+  overflow: hidden;
+
+  touch-action: none;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(49, 88, 145, 0.08),
+      transparent 43%
+    ),
+    #07111f;
+}
+
+
+/* board dot pattern */
+
+.brainstorm-board-grid {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(
+      rgba(100, 132, 169, 0.28) 1px,
+      transparent 1px
+    );
+
+  background-size: 25px 25px;
+
+  opacity: 0.38;
+}
+
+
+/* subtle center glow */
+
+.brainstorm-board::after {
+  content: "";
+
+  position: absolute;
+
+  width: 550px;
+  height: 550px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(34, 211, 238, 0.035),
+      transparent 65%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.brainstorm-board-empty {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  display: grid;
+  place-content: center;
+
+  text-align: center;
+
+  color: #68778d;
+}
+
+
+.brainstorm-board-empty > div {
+  width: 55px;
+  height: 55px;
+
+  margin: 0 auto 12px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 15px;
+
+  font-size: 23px;
+
+  color: #54e0ef;
+
+  background:
+    rgba(34, 211, 238, 0.055);
+
+  border:
+    1px solid rgba(34, 211, 238, 0.12);
+
+  box-shadow:
+    0 0 30px rgba(34, 211, 238, 0.05);
+}
+
+
+.brainstorm-board-empty h3 {
+  margin: 4px 0 7px;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  color: #dbe7f5;
+
+  font-size: 1.25rem;
+}
+
+
+.brainstorm-board-empty p {
+  max-width: 360px;
+
+  margin: 0;
+
+  font-size: 0.83rem;
+  line-height: 1.6;
+
+  color: #66758b;
+}
+
+
+/* =========================================================
+   BRAINSTORM CARDS
+   ========================================================= */
+
+.brainstorm-item {
+  position: absolute;
+
+  z-index: 5;
+
+  width: 230px;
+  min-height: 160px;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.075);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(20, 37, 63, 0.97),
+      rgba(13, 27, 48, 0.97)
+    );
+
+  box-shadow:
+    0 16px 35px rgba(0, 0, 0, 0.30);
+
+  cursor: grab;
+
+  user-select: none;
+
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+.brainstorm-item:active {
+  cursor: grabbing;
+}
+
+
+.brainstorm-item.selected {
+  border-color:
+    rgba(75, 225, 241, 0.38);
+
+  outline: none;
+
+  box-shadow:
+    0 0 0 3px rgba(34, 211, 238, 0.045),
+    0 20px 42px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(34, 211, 238, 0.035);
+}
+
+
+/* =========================================================
+   CARD HEADER
+   ========================================================= */
+
+.brainstorm-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 9px;
+
+  color: #68e4f2;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 0.64rem;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.12em;
+}
+
+
+.brainstorm-item-head div {
+  display: flex;
+
+  gap: 3px;
+}
+
+
+.brainstorm-item-head button {
+  border: 0;
+
+  padding: 1px 5px;
+
+  background: none;
+
+  color: #64748b;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+
+.brainstorm-item-head button:hover {
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   CARD INPUTS
+   ========================================================= */
+
+.brainstorm-item input,
+.brainstorm-item textarea {
+  width: 100%;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  color: #f8fafc;
+
+  resize: none;
+}
+
+
+.brainstorm-item input {
+  margin-bottom: 7px;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+
+.brainstorm-item textarea {
+  color: #8494aa;
+
+  font-size: 0.77rem;
+
+  line-height: 1.55;
+}
+
+
+.brainstorm-task-check {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: 8px;
+
+  color: #8392a7;
+
+  font-size: 0.7rem;
+}
+
+
+.brainstorm-task-check input {
+  width: auto;
+}
+
+
+/* =========================================================
+   CARD ACCENTS
+   Keep different types visually recognizable,
+   but more muted/professional than the old theme
+   ========================================================= */
+
+.item-blue {
+  border-top:
+    2px solid rgba(96, 165, 250, 0.78);
+}
+
+
+.item-pink {
+  border-top:
+    2px solid rgba(244, 114, 182, 0.72);
+}
+
+
+.item-cyan {
+  border-top:
+    2px solid rgba(34, 211, 238, 0.82);
+}
+
+
+.item-amber {
+  border-top:
+    2px solid rgba(251, 191, 36, 0.72);
+}
+
+
+.item-purple {
+  border-top:
+    2px solid rgba(167, 139, 250, 0.78);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .brainstorm-main {
+    width: min(100% - 40px, 1450px);
+  }
+
+  .brainstorm-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .brainstorm-sidebar {
+    border-right: 0;
+
+    border-bottom:
+      1px solid rgba(148, 163, 184, 0.1);
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, 1fr);
+
+    gap: 5px;
+  }
+
+  .brainstorm-sidebar > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .brainstorm-sidebar-divider {
+    display: none;
+  }
+
+  .brainstorm-tip {
+    display: none;
+  }
+
+  .brainstorm-sidebar > button {
+    margin: 0;
+  }
+
+  .brainstorm-board {
+    min-height: 680px;
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  .brainstorm-main {
+    width: calc(100% - 24px);
+
+    padding-top: 38px;
+  }
+
+  .brainstorm-heading {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .brainstorm-save-state {
+    width: 100%;
+
+    flex-wrap: wrap;
+  }
+
+  .brainstorm-sidebar {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .brainstorm-heading h1 {
+    font-size: 2.5rem;
+  }
+}
+
+
+@media (max-width: 500px) {
+
+  .brainstorm-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .brainstorm-board {
+    min-height: 700px;
+  }
+
+  .brainstorm-item {
+    width: 200px;
+  }
+}

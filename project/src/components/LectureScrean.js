@@ -1,71 +1,334 @@
-import React, { useState, useRef, useImperativeHandle, forwardRef } from 'react';
+import React, {
+  useState,
+  useRef,
+  useImperativeHandle,
+  forwardRef,
+  useEffect
+} from "react";
 
-const LectureScreen = forwardRef(({ isHandRaised, showQuestion }, ref) => {
-  const [pdfUrl, setPdfUrl] = useState(null);
-  const fileInputRef = useRef(null);
+const LectureScreen = forwardRef(
+  ({ isHandRaised, showQuestion }, ref) => {
 
-  // This allows the App.js buttons to trigger the upload here
-  useImperativeHandle(ref, () => ({
-    triggerUpload() {
-      fileInputRef.current.click();
-    }
-  }));
+    const [pdfUrl, setPdfUrl] = useState(null);
+    const [fileName, setFileName] = useState("");
 
-  const handleFileChange = (event) => {
-    const file = event.target.files[0];
-    if (file && file.type === "application/pdf") {
-      const fileObjectURL = URL.createObjectURL(file);
-      setPdfUrl(fileObjectURL);
-    } else {
-      alert("Please select a valid PDF file.");
-    }
-  };
+    const fileInputRef = useRef(null);
 
-  return (
-    <div className="center-screen-container">
-      <input
-        type="file"
-        ref={fileInputRef}
-        onChange={handleFileChange}
-        accept="application/pdf"
-        style={{ display: 'none' }}
-      />
+    /* Allows App.js to open file picker */
+    useImperativeHandle(ref, () => ({
+      triggerUpload() {
+        fileInputRef.current?.click();
+      }
+    }));
 
-      {/* Merged into one screen-frame div */}
-      <div className="screen-frame" style={{ position: "relative" }}>
-        
-        {/* Indicators inside the frame */}
-        {isHandRaised && (
-          <div className="raised-hand-indicator">✋</div>
-        )}
-        
-        {showQuestion && (
-          <div className="question-indicator">❓ I have a question!</div>
-        )}
 
-        {/* PDF Viewer or Placeholder */}
-        {pdfUrl ? (
-          <iframe
-            src={pdfUrl}
-            width="100%"
-            height="100%"
-            title="Lecture Viewer"
-            style={{ border: 'none' }}
-          />
-        ) : (
-          <div className="screen-content">
-            <div className="logo-icon">📖</div>
-            <h1 style={{ fontSize: '2.5rem', fontWeight: '800' }}>
-              Interactive Learning Space
-            </h1>
-            <p style={{ color: '#64748B', marginTop: '10px', fontSize: '1.1rem' }}>
-              Select a tool from the side buttons to begin your learning experience
-            </p>
+    /* Clean old PDF URL from memory */
+    useEffect(() => {
+      return () => {
+        if (pdfUrl) {
+          URL.revokeObjectURL(pdfUrl);
+        }
+      };
+    }, [pdfUrl]);
+
+
+    const handleFileChange = (event) => {
+      
+const file = event.target.files[0];
+
+event.target.value = "";
+
+if (!file) return;
+
+      if (file.type === "application/pdf") {
+
+        if (pdfUrl) {
+          URL.revokeObjectURL(pdfUrl);
+        }
+
+        const fileObjectURL =
+          URL.createObjectURL(file);
+
+        setPdfUrl(fileObjectURL);
+        setFileName(file.name);
+
+      } else {
+
+        alert("Please select a valid PDF file.");
+
+      }
+    };
+
+
+    return (
+
+      <div className="lecture-screen-container">
+
+        {/* Hidden PDF input */}
+        <input
+          type="file"
+          ref={fileInputRef}
+          onChange={handleFileChange}
+          accept="application/pdf"
+          style={{ display: "none" }}
+        />
+
+
+        {/* Decorative glow behind screen */}
+        <div className="lecture-screen-glow"></div>
+
+
+        {/* =========================
+            MAIN SCREEN
+        ========================= */}
+
+        <div
+          className={`lecture-screen-frame ${
+            pdfUrl ? "lecture-has-pdf" : ""
+          }`}
+        >
+
+
+          {/* =========================
+              TOP BAR
+          ========================= */}
+
+          <div className="lecture-screen-topbar">
+
+            <div className="lecture-topbar-left">
+
+              <div className="lecture-live-dot"></div>
+
+              <div className="lecture-session-info">
+
+                <span>INTERACTIVE SESSION</span>
+
+                <strong>
+                  {pdfUrl
+                    ? fileName
+                    : "Lecture Workspace"}
+                </strong>
+
+              </div>
+
+            </div>
+
+            <div className="lecture-topbar-right">
+
+  {pdfUrl && (
+    <button
+      type="button"
+      className="lecture-replace-btn"
+      onClick={() => fileInputRef.current?.click()}
+    >
+      ↻ Replace Lecture
+    </button>
+  )}
+
+  <span className="lecture-status">
+    LIVE
+  </span>
+
+
+
+              <div className="lecture-window-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+            </div>
+
           </div>
-        )}
-      </div> 
-    </div>
-  );
-});
+
+
+          {/* =========================
+              NOTIFICATIONS
+          ========================= */}
+
+          {isHandRaised && (
+
+            <div className="lecture-hand-notification">
+
+              <div className="lecture-notification-symbol">
+                !
+              </div>
+
+              <div>
+                <span>STUDENT ACTIVITY</span>
+                <strong>Hand Raised</strong>
+              </div>
+
+            </div>
+
+          )}
+
+
+          {showQuestion && (
+
+            <div className="lecture-question-notification">
+
+              <div className="question-notification-dot">
+              </div>
+
+              <div>
+                <span>STUDENT QUESTION</span>
+                <strong>
+                  A student has a question
+                </strong>
+              </div>
+
+            </div>
+
+          )}
+
+
+          {/* =========================
+              PDF / EMPTY STATE
+          ========================= */}
+
+          <div className="lecture-display-area">
+
+            {pdfUrl ? (
+
+              <iframe
+                src={pdfUrl}
+                title="Lecture Viewer"
+                className="lecture-pdf-viewer"
+              />
+
+            ) : (
+
+              <div className="lecture-empty-state">
+
+
+                {/* Ambient decorations */}
+
+                <div className="lecture-orbit orbit-one">
+                </div>
+
+                <div className="lecture-orbit orbit-two">
+                </div>
+
+
+                {/* Premium document symbol */}
+
+                <div className="lecture-document-visual">
+
+                  <div className="document-glow">
+                  </div>
+
+                  <div className="document-card">
+
+                    <div className="document-top-line">
+                      <span></span>
+                      <small>LECTURE</small>
+                    </div>
+
+                    <div className="document-code">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+
+                    <div className="document-lines">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                {/* Text */}
+
+                <span className="lecture-empty-kicker">
+                  DIGITAL CLASSROOM
+                </span>
+
+
+                <h1>
+                  Your lecture,
+                  <br />
+
+                  <span>
+                    reimagined.
+                  </span>
+                </h1>
+
+
+                <p>
+                  Upload your lecture material and transform
+                  this space into an interactive learning
+                  experience.
+                </p>
+
+
+                {/* upload button */}
+
+                <button
+                  className="lecture-upload-main"
+                  onClick={() =>
+                    fileInputRef.current?.click()
+                  }
+                >
+                  <span>
+                    Upload Lecture
+                  </span>
+
+                  <span className="lecture-upload-arrow">
+                    →
+                  </span>
+                </button>
+
+
+                <div className="lecture-file-support">
+                  PDF FORMAT
+                  <span></span>
+                  READY FOR PRESENTATION
+                </div>
+
+
+              </div>
+
+            )}
+
+          </div>
+
+
+          {/* =========================
+              BOTTOM STATUS BAR
+          ========================= */}
+
+          <div className="lecture-bottom-bar">
+
+            <div>
+              <span className="lecture-bottom-dot">
+              </span>
+
+              <span>
+                CLASSROOM SYSTEM ONLINE
+              </span>
+            </div>
+
+
+            <div>
+              {pdfUrl
+                ? "DOCUMENT ACTIVE"
+                : "WAITING FOR LECTURE"}
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    );
+
+  }
+);
 
 export default LectureScreen;

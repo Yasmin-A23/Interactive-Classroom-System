@@ -1,0 +1,136 @@
+
+.classive-404-page {
+  position: relative;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+  overflow: hidden;
+
+  font-family: "Montserrat Alternates", "Inter", sans-serif;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(139, 92, 246, 0.12),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(34, 211, 238, 0.10),
+      transparent 35%
+    ),
+    #0b1120;
+}
+
+.classive-404-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 550px;
+}
+
+.classive-404-brand {
+  color: #67e8f9;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.classive-404-content h1 {
+  margin: 15px 0;
+
+  font-size: clamp(100px, 18vw, 210px);
+  font-weight: 900;
+  line-height: 1.1;
+
+  background: linear-gradient(
+    100deg,
+    #67e8f9,
+    #8b5cf6
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.classive-404-label {
+  color: #67e8f9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.classive-404-content h2 {
+  margin: 15px 0;
+  font-size: 30px;
+  color: #f1f5f9;
+}
+
+.classive-404-content p {
+  margin: 0 auto 30px;
+  max-width: 400px;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.classive-404-content button {
+  padding: 15px 28px;
+
+  background: rgba(103, 232, 249, 0.06);
+  border: 1px solid rgba(103, 232, 249, 0.25);
+  border-radius: 12px;
+
+  color: #67e8f9;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.classive-404-content button:hover {
+  background: rgba(103, 232, 249, 0.14);
+  transform: translateY(-3px);
+}
+
+.classive-404-content button:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 4px;
+}
+
+.classive-404-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: min(850px, 110vw);
+  height: 320px;
+
+  border: 1px solid rgba(103, 232, 249, 0.09);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.classive-404-orbit.orbit-one {
+  transform: translate(-50%, -50%) rotate(-25deg);
+}
+
+.classive-404-orbit.orbit-two {
+  transform: translate(-50%, -50%) rotate(25deg);
+  border-color: rgba(139, 92, 246, 0.12);
+}
+
+.classive-404-footer {
+  margin-top: 60px;
+  color: #64748b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}

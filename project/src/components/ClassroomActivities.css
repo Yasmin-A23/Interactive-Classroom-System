@@ -1,0 +1,46 @@
+/* Escape Room entry section */
+
+/* Escape Room entry section */
+
+.activities-escape-section {
+  margin-top: 28px;
+  padding: 30px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.12),
+    rgba(34, 211, 238, 0.06)
+  );
+}
+
+.activities-escape-content h2 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.activities-escape-content p {
+  max-width: 580px;
+  color: #aebbd0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.activities-escape-button {
+  margin-top: 12px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #67e8f9, #a78bfa);
+  color: #081020;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.activities-escape-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(103, 232, 249, 0.18);
+}

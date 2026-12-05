@@ -15,10 +15,10 @@ function LoginSelection() {
         
         <div className="selection-button-group">
           <button className="login-submit btn-purple" onClick={() => navigate('/login/student')}>
-            I am a Teacher
+            I am a Student
           </button>
           <button className="login-submit btn-cyan" onClick={() => navigate('/login/teacher')}>
-            I am a Student
+            I am a Teacher
           </button>
         </div>
       </div>
